@@ -1,0 +1,37 @@
+name: build-bluefin-mac
+
+on:
+  schedule:
+    - cron: "17 5 * * *"     # tous les jours à 5h17 UTC
+  push:
+    branches: [main]
+  workflow_dispatch:          # bouton « Run workflow » manuel
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/enerzein/bluefin-mac   # en minuscules, obligatoire pour ghcr
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Libérer de l'espace disque
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+
+      - name: Construire l'image
+        run: ./build.sh
+
+      - name: Connexion à ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | podman login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      - name: Publier
+        run: |
+          DATE=$(date +%Y%m%d)
+          podman tag localhost/bluefin-mac "$IMAGE:latest" "$IMAGE:$DATE"
+          podman push "$IMAGE:latest"
+          podman push "$IMAGE:$DATE"

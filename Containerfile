@@ -4,6 +4,8 @@ FROM ghcr.io/ublue-os/akmods:${AKMODS_TAG} AS akmods
 
 FROM ghcr.io/ublue-os/bluefin:stable
 
+LABEL org.opencontainers.image.source="https://github.com/Enerzein/bluefin-mac"
+
 RUN --mount=type=bind,from=akmods,src=/rpms,dst=/ctx/rpms \
     --mount=type=cache,dst=/var/cache \
     --mount=type=cache,dst=/var/log \
