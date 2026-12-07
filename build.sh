@@ -9,4 +9,9 @@ FEDORA=$(podman run --rm "$BASE" rpm -E %fedora)
 TAG="coreos-stable-${FEDORA}-${KVER}"
 
 echo ">> Noyau : $KVER — tag akmods : $TAG"
-podman build --build-arg AKMODS_TAG="$TAG" -t bluefin-mac .
+VERSION="${FEDORA}.$(date +%Y%m%d)"
+echo ">> Version de l'image : $VERSION"
+podman build \
+  --build-arg AKMODS_TAG="$TAG" \
+  --build-arg IMAGE_VERSION="$VERSION" \
+  -t bluefin-mac .
