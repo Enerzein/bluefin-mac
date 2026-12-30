@@ -69,3 +69,7 @@ cd bluefin-mac
 ## Avertissement
 
 Projet personnel, non affilié à Universal Blue, au projet Bluefin ni à Apple. L'image n'est pas signée. À utiliser à tes risques.
+
+## Licence
+
+Les fichiers de ce dépôt sont sous licence Apache 2.0. Les logiciels inclus dans l'image, dont le pilote propriétaire Broadcom `wl`, gardent leur propre licence.
